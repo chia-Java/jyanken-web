@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: jp.co.wp.sample.ensyuu.JyakenWebApplicationTests
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.65 s -- in jp.co.wp.sample.ensyuu.JyakenWebApplicationTests

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>じゃんけんゲーム</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); text-align: center; max-width: 400px; width: 100%; }
+        h1 { color: #333; font-size: 24px; margin-bottom: 20px; }
+        .score { background: #f8f9fa; padding: 10px; border-radius: 6px; margin-bottom: 20px; font-size: 14px; color: #666; line-height: 1.6; }
+        .hands { font-size: 18px; margin-bottom: 20px; color: #444; line-height: 1.8; }
+        .result { font-size: 20px; font-weight: bold; color: #dc3545; margin-bottom: 25px; }
+        .btn-group { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 20px; }
+        button { flex: 1; padding: 12px; font-size: 16px; border: none; border-radius: 4px; color: white; cursor: pointer; transition: background 0.2s; }
+        .btn-goo { background-color: #007bff; }
+        .btn-choki { background-color: #17a2b8; }
+        .btn-paa { background-color: #28a745; }
+        .btn-reset { background-color: #dc3545; width: 100%; padding: 10px; font-size: 14px; }
+        button:disabled { background-color: #ccc; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>★じゃんけんをしましょう！★</h1>
+        <div class="score">
+            【現在の戦績】<br>
+            あなた: <span th:text="${game.winCount}">0</span> 勝 / 
+            コンピュータ: <span th:text="${game.loseCount}">0</span> 勝
+        </div>
+        <div class="hands">
+            あなた：<span th:text="${game.playerHandName}">-</span> <br>
+            コンピュータ：<span th:text="${game.computerHandName}">-</span>
+        </div>
+        <div class="result" th:text="${game.roundResult}">ボタンを押してゲームスタート！</div>
+        <div class="result" th:if="${game.isGameOver}" th:text="${game.finalResult}"></div>
+        <form th:action="@{/jankens/play}" method="post">
+            <div class="btn-group">
+                <button type="submit" name="hand" value="g" class="btn-goo" th:disabled="${game.isGameOver}">グー(g)</button>
+                <button type="submit" name="hand" value="c" class="btn-choki" th:disabled="${game.isGameOver}">チョキ(c)</button>
+                <button type="submit" name="hand" value="p" class="btn-paa" th:disabled="${game.isGameOver}">パー(p)</button>
+            </div>
+        </form>
+        <form th:action="@{/jankens/reset}" method="post">
+            <button type="submit" class="btn-reset">最初からやり直す</button>
+        </form>
+    </div>
+</body>
+</html>
